@@ -12,6 +12,7 @@
   forward, redirect and fixed-response actions
 - Security group with rules accepting CIDRs, prefix lists or security
   groups, and egress scoped to the VPC
+- TLS 1.3 only listener policy by default
 - Internal by default, invalid header dropping, desync mitigation,
   deletion protection and optional access logs
 - Validations rejecting combinations the chosen type does not support

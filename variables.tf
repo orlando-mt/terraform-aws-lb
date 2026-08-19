@@ -61,7 +61,10 @@ variable "listeners" {
       - protocol (optional, HTTPS): HTTPS for an application load balancer;
         TCP, TLS, UDP or TCP_UDP for a network one.
       - certificate_arn / ssl_policy: required for HTTPS and TLS, and the
-        certificate must be issued in the load balancer's own region.
+        certificate must be issued in the load balancer's own region. The
+        default policy negotiates TLS 1.3 only; use
+        ELBSecurityPolicy-TLS13-1-2-2021-06 to keep 1.2 available for older
+        clients.
       - additional_certificate_arns: extra certificates on the same listener,
         for serving several domains.
       - default_action_type (optional): forward or, on an application load
@@ -78,7 +81,7 @@ variable "listeners" {
     protocol = optional(string, "HTTPS")
 
     certificate_arn             = optional(string)
-    ssl_policy                  = optional(string, "ELBSecurityPolicy-TLS13-1-2-2021-06")
+    ssl_policy                  = optional(string, "ELBSecurityPolicy-TLS13-1-3-2021-06")
     additional_certificate_arns = optional(list(string), [])
 
     default_action_type = optional(string, "forward")

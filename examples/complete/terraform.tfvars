@@ -20,6 +20,10 @@ listeners = {
     protocol        = "HTTPS"
     certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/00000000-0000-0000-0000-000000000000"
 
+    # TLS 1.3 only. Swap for ELBSecurityPolicy-TLS13-1-2-2021-06 if clients
+    # that cannot negotiate 1.3 still need to connect.
+    ssl_policy = "ELBSecurityPolicy-TLS13-1-3-2021-06"
+
     # Requests matching no rule are answered here instead of reaching a
     # backend
     default_action_type = "fixed-response"

@@ -41,7 +41,7 @@ variable "listeners" {
     port                        = number
     protocol                    = optional(string, "HTTPS")
     certificate_arn             = optional(string)
-    ssl_policy                  = optional(string, "ELBSecurityPolicy-TLS13-1-2-2021-06")
+    ssl_policy                  = optional(string, "ELBSecurityPolicy-TLS13-1-3-2021-06")
     additional_certificate_arns = optional(list(string), [])
     default_action_type         = optional(string, "forward")
     target_group_key            = optional(string)

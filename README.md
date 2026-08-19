@@ -27,6 +27,7 @@ Terraform module to create an Application or Network Load Balancer with listener
 ## Features
 
 - Application or network load balancer, with listeners as a map: HTTPS for one, TCP/TLS/UDP/TCP_UDP for the other, plus additional certificates per listener
+- **TLS 1.3 only by default**, with 1.2 available as an opt-out for older clients
 - Target groups with health checks, stickiness and a **30 second deregistration delay** instead of the AWS default of 300, which makes deployments needlessly slow
 - Network-specific settings: `preserve_client_ip`, proxy protocol v2 and connection termination, plus TCP health checks that correctly omit path and matcher
 - Listener rules matching paths, hosts, headers or source addresses, with forward, redirect and fixed-response actions and per-listener priority uniqueness
@@ -140,6 +141,7 @@ Priorities are shared across everything attached to a listener, so keep a range 
 ## Notes
 
 - **The certificate lives in the load balancer's region**, unlike CloudFront which reads only from us-east-1.
+- **TLS 1.3 only is the default policy.** It drops the older handshake entirely, which is both faster and stricter. Two things to check before keeping it: clients that cannot negotiate 1.3 — old SDKs, some Java 8 builds, embedded devices — will fail to connect at all rather than fall back; and if CloudFront sits in front, this only works because CloudFront gained TLS 1.3 for origin connections in late 2025. Set `ssl_policy = "ELBSecurityPolicy-TLS13-1-2-2021-06"` to keep 1.2 available.
 - **Both sides need a rule.** This module allows traffic *into* the load balancer; each target's security group must separately allow traffic *from* it. Use the `security_group_id` output in the target's ingress rules.
 - **A network load balancer's security group can only be set at creation.** Deciding later to attach one means replacing the load balancer.
 - **`preserve_client_ip` changes what the target sees.** With it on, packets arrive with the client address rather than the load balancer's, so the target's security group must allow the client range, not the load balancer.

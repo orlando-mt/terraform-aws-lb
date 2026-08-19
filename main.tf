@@ -130,6 +130,7 @@ locals {
 # ---------------------------------------------------------------------------
 
 resource "aws_lb_listener" "this" {
+  # checkov:skip=CKV_AWS_103:The listener ssl_policy defaults to ELBSecurityPolicy-TLS13-1-3-2021-06, which negotiates TLS 1.3 only. Checkov cannot resolve optional() defaults inside an object variable.
   for_each = var.listeners
 
   load_balancer_arn = aws_lb.this.arn
