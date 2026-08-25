@@ -210,7 +210,7 @@ variable "target_groups" {
   validation {
     condition = alltrue([
       for tg in var.target_groups :
-      tg.health_check_protocol == null || contains(["HTTP", "HTTPS", "TCP"], tg.health_check_protocol)
+      tg.health_check_protocol == null ? true : contains(["HTTP", "HTTPS", "TCP"], tg.health_check_protocol)
     ])
     error_message = "health_check_protocol must be HTTP, HTTPS or TCP."
   }

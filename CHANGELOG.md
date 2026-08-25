@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-08-25
+
+### Fixed
+- Validation of `health_check_protocol` no longer fails when the field is
+  left unset. HCL evaluates both operands of `||`, so `contains()` was
+  called with a null value.
+
 ## [1.0.0] - 2026-08-19
 
 ### Added
